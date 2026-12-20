@@ -234,6 +234,7 @@ export default function Page() {
                 <div className="line" key={id}>
                   <div>
                     <div className="n">{l.name}</div>
+                    <div className="p">{rupee(l.price)} each</div>
                     
                   </div>
                   <div className="qty">
