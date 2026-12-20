@@ -79,7 +79,6 @@ export default function Page() {
 
   const lines = Object.entries(cart).filter(([, l]) => l.qty > 0);
   const count = lines.reduce((n, [, l]) => n + l.qty, 0);
-  const total = lines.reduce((n, [, l]) => n + l.qty * l.price, 0);
 
   const change = (cat, it, d) =>
     setCart((c) => {
@@ -99,13 +98,11 @@ export default function Page() {
   const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
   const orderText = () => {
-    const rows = lines.map(([, l]) => `- ${l.qty} x ${l.name} = ${rupee(l.qty * l.price)}`);
+    const rows = lines.map(([, l]) => `- ${l.qty} x ${l.name}`);
     return [
       `Hello ${RESTAURANT}! I'd like to order for delivery.`,
       "",
       ...rows,
-      "",
-      `Total: ${rupee(total)}`,
       "",
       info.name ? `Name: ${info.name}` : "",
       info.address ? `Delivery address: ${info.address}` : "",
@@ -205,7 +202,7 @@ export default function Page() {
       <div className="cartbar">
         {count > 0 ? (
           <button className="cartbtn" onClick={() => setOpen(true)}>
-            <span>{count} item{count > 1 ? "s" : ""} | {rupee(total)}</span>
+            <span>{count} item{count > 1 ? "s" : ""} in your order</span>
             <span>View order &rarr;</span>
           </button>
         ) : (
@@ -237,7 +234,7 @@ export default function Page() {
                 <div className="line" key={id}>
                   <div>
                     <div className="n">{l.name}</div>
-                    <div className="p">{rupee(l.price)} each = {rupee(l.price * l.qty)}</div>
+                    
                   </div>
                   <div className="qty">
                     <button onClick={() => change(cat, it, -1)} aria-label={"Remove one " + l.name}>-</button>
@@ -250,7 +247,6 @@ export default function Page() {
 
             {lines.length > 0 && (
               <>
-                <div className="total"><span>Total</span><span>{rupee(total)}</span></div>
                 <input className="field" placeholder="Your name" value={info.name} onChange={(e) => setInfo({ ...info, name: e.target.value })} />
                 <textarea className="field" placeholder="Delivery address (house no., street, landmark)" value={info.address} onChange={(e) => setInfo({ ...info, address: e.target.value })} />
                 <input className="field" placeholder="Notes (less spicy, no onion...) - optional" value={info.notes} onChange={(e) => setInfo({ ...info, notes: e.target.value })} />
