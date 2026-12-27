@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Ooru | Pure South Indian Kitchen - Menu",
+  title: "Ooru — Pure South Indian Kitchen",
   description:
-    "Browse the Ooru menu and order delivery on WhatsApp or call 9082125124.",
+    "A little taste of home, wherever you are. Explore Ooru's South Indian menu and order on WhatsApp or call 9082125124.",
 };
 
 export const viewport = {
